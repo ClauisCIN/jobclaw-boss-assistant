@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "JobClaw 本地岗位助手",
+  "version": "0.4.24",
+  "description": "普通Chrome读取BOSS岗位，本地评分并逐条确认招呼语。",
+  "permissions": [
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.zhipin.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "action": {
+    "default_title": "打开 JobClaw 岗位助手"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src http://127.0.0.1:*"
+  }
+}

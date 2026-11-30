@@ -1,0 +1,17 @@
+# Fictional example: replace with your own truthful experience.
+name: "示例同学"
+email: "student@example.com"
+years_experience: 0
+summary: "计算机相关专业在读，使用 Python 和 SQL 完成过课程项目。"
+skills:
+  - Python
+  - SQL
+  - Git
+desired_roles:
+  - Python开发实习
+  - AI应用开发实习
+preferences:
+  locations: [北京, 上海, 杭州]
+  internship_only: true
+  minimum_daily_salary: 200
+  remote: false
