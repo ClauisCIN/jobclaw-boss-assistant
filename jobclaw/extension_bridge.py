@@ -341,11 +341,19 @@ class Bridge:
         with self.lock:
             items = []
             failure_stages = {a.job_id: a.extra.get("failure_stage", "") for a in self.report.applications}
-            for job in self.report.jobs.values():
+            jobs = list(self.report.jobs.values())
+            priority = [j for j in jobs if self.history.status(j.id) == "pending_review" or not j.metadata.get("archived")]
+            selected_by_id = {j.id: j for j in priority[-1200:] + jobs[-300:]}
+            for job in selected_by_id.values():
                 match = self.report.matches.get(job.id)
+                job_data = job.model_dump(mode="json")
+                job_data["description"] = (job_data.get("description") or "")[:800]
+                metadata = job_data.get("metadata") or {}
+                metadata.pop("detail_requirements", None)
+                job_data["metadata"] = metadata
                 items.append(
                     {
-                        "job": job.model_dump(mode="json"),
+                        "job": job_data,
                         "match": match.model_dump(mode="json") if match else None,
                         "scoring": job.id in self.pending,
                         "delivery": self.history.status(job.id),
@@ -354,6 +362,8 @@ class Bridge:
                 )
             return {
                 "items": items,
+                "total_items": len(jobs),
+                "items_truncated": len(items) < len(jobs),
                 "pending": len(self.pending),
                 "report_path": str(self.report.folder),
                 "legacy_history": self.history.has_legacy_ids,
